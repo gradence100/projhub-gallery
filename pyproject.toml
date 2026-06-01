@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=42"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "projhub"
+version = "1.0.0"
+description = "Interactive HTML project gallery generator. Scan directories of projects, get a beautiful searchable gallery page."
+requires-python = ">=3.6"
+
+[project.scripts]
+projhub = "projhub:main"

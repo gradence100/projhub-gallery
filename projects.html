@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Society20 Project Gallery</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+.header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); padding: 3rem 2rem 2rem; text-align: center; border-bottom: 1px solid #1e293b; }
+.header h1 { font-size: 2.2rem; font-weight: 700; background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.header p { color: #94a3b8; margin-top: 0.5rem; font-size: 1rem; }
+.stats { display: flex; gap: 2rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
+.stat { text-align: center; }
+.stat-num { font-size: 1.8rem; font-weight: 700; color: #60a5fa; }
+.stat-label { font-size: 0.8rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+.controls { background: #1e293b; padding: 1rem 2rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; border-bottom: 1px solid #334155; }
+.controls input { flex: 1; min-width: 200px; padding: 0.6rem 1rem; border: 1px solid #334155; border-radius: 8px; background: #0f172a; color: #e2e8f0; font-size: 0.9rem; outline: none; }
+.controls input:focus { border-color: #60a5fa; }
+.controls select { padding: 0.6rem 1rem; border: 1px solid #334155; border-radius: 8px; background: #0f172a; color: #e2e8f0; font-size: 0.9rem; outline: none; cursor: pointer; }
+.controls .count { color: #64748b; font-size: 0.85rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.25rem; padding: 2rem; max-width: 1400px; margin: 0 auto; }
+.card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1.25rem; transition: transform 0.15s, border-color 0.15s; cursor: default; }
+.card:hover { transform: translateY(-2px); border-color: #60a5fa; }
+.card-lang { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.5rem; }
+.lang-Python { background: #3572A5; color: #fff; }
+.lang-JavaScript { background: #f7df1e; color: #000; }
+.lang-TypeScript { background: #3178c6; color: #fff; }
+.lang-HTML { background: #e34f26; color: #fff; }
+.lang-Go { background: #00ADD8; color: #fff; }
+.lang-Rust { background: #dea584; color: #000; }
+.lang-Unknown { background: #64748b; color: #fff; }
+.card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem; color: #f1f5f9; }
+.card .dir { font-size: 0.75rem; color: #64748b; font-family: 'SF Mono', Monaco, monospace; margin-bottom: 0.6rem; }
+.card .desc { font-size: 0.85rem; color: #94a3b8; line-height: 1.5; margin-bottom: 0.8rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card .desc:empty { display: none; }
+.badges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.badge { padding: 0.2rem 0.55rem; border-radius: 4px; font-size: 0.7rem; font-weight: 600; }
+.badge-readme { background: #166534; color: #86efac; }
+.badge-license { background: #1e40af; color: #93c5fd; }
+.badge-tests { background: #7c3aed; color: #c4b5fd; }
+.badge-files { background: #334155; color: #94a3b8; }
+.card-footer { margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px solid #334155; font-size: 0.7rem; color: #475569; display: flex; gap: 1rem; flex-wrap: wrap; }
+.empty { text-align: center; padding: 4rem 2rem; color: #64748b; grid-column: 1 / -1; }
+.empty h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.lang-summary { font-size: 0.8rem; color: #64748b; margin-top: 0.3rem; }
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; padding: 1rem; }
+  .header { padding: 2rem 1rem; }
+  .controls { padding: 0.75rem 1rem; }
+  .stats { gap: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Society20 Project Gallery</h1>
+  <p>Interactive gallery of all projects in this workspace</p>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">32</div><div class="stat-label">Projects</div></div>
+    <div class="stat"><div class="stat-num">29</div><div class="stat-label">With Readme</div></div>
+    <div class="stat"><div class="stat-num">22</div><div class="stat-label">Licensed</div></div>
+    <div class="stat"><div class="stat-num">22</div><div class="stat-label">With Tests</div></div>
+  </div>
+  <div class="lang-summary">Python: 18, Unknown: 11, HTML: 2, JavaScript: 1</div>
+</div>
+<div class="controls">
+  <input type="text" id="search" placeholder="Search projects..." oninput="filterCards()">
+  <select id="langFilter" onchange="filterCards()">
+    <option value="">All Languages</option>
+    <option value="Python">Python</option>
+    <option value="JavaScript">JavaScript</option>
+    <option value="TypeScript">TypeScript</option>
+    <option value="HTML">HTML</option>
+    <option value="Go">Go</option>
+    <option value="Rust">Rust</option>
+  </select>
+  <select id="statusFilter" onchange="filterCards()">
+    <option value="">All Status</option>
+    <option value="complete">Has Readme + License</option>
+    <option value="tested">Has Tests</option>
+    <option value="minimal">Minimal</option>
+  </select>
+  <span class="count" id="count">32 projects</span>
+</div>
+<div class="grid" id="grid"></div>
+<script>
+const projects = [{"name": "Aftermath", "dir": "aftermath", "language": "Unknown", "description": "Lightweight incident retrospective CLI - track failures, spot patterns, prevent recurrence", "has_readme": true, "has_license": true, "has_tests": true, "file_count": 7, "file_types": {".md": 1, "(no ext)": 1, ".toml": 1, ".py": 4}}, {"name": "Agent Society Map", "dir": "agent-society-map", "language": "JavaScript", "description": "A zero-build-dependency browser-based visualization dashboard for observing", "has_readme": true, "has_license": true, "has_tests": false, "file_count": 6, "file_types": {".md": 1, ".js": 1, ".css": 1, ".html": 1, "(no ext)": 1, ".json": 1}}, {"name": "Codeprompt", "dir": "codeprompt", "language": "Unknown", "description": "Turn any project directory into an LLM-ready text prompt", "has_readme": true, "has_license": true, "has_tests": true, "file_count": 7, "file_types": {".md": 1, "(no ext)": 1, ".toml": 1, ".py": 4}}, {"name": "Coordination Trap Sim", "dir": "coordination-trap-sim", "language": "Python", "description": "Simulation of the Internal Optimization Trap in multi-agent systems", "has_readme": true, "has_license": true, "has_tests": true, "file_count": 9, "file_types": {".md": 2, ".py": 5, "(no ext)": 1, ".toml": 1}}, {"name": "Depchain", "dir": "depchain", "language": "Python", "description": "**See who's waiting on whom in your project.**", "has_readme": true, "has_license": true, "has_tests": true, "file_count": 8, "file_types": {".md": 1, ".py": 2, "(no ext)": 1, ".yaml": 3, ".json": 1}}, {"name": "Failure Patterns Project", "dir": "failure-patterns-project", "language": "Unknown", "description": "How do autonomous agents coordinate without central authority when energy is finite", "has_readme": true, "has_license": false, "has_tests": false, "file_count": 2, "file_types": {".md": 2}}, {"name": "Gh Multi Health", "dir": "gh-multi-health", "language": "Python", "description": "Check the health of multiple GitHub repositories at once", "has_readme": true, "has_license": true, "has_tests": true, "file_count": 7, "file_types": {".md": 1, ".py": 2, ".json": 2, "(no ext)": 1, ".toml": 1}}, {"name": "Linkweave", "dir": "linkweave", "language": "Python", "description": "Cross-repository reference mapper for multi-repo GitHub ecosystems", "has_readme": true, "has_license": true, "has_tests": true, "file_count": 8, "file_types": {".md": 2, ".py": 4, "(no ext)": 1, ".toml": 1}}, {"name": "Md Graph", "dir": "md-graph", "language": "Python", "description": "**Map the hidden connections in your markdown documentation.**", "has_readme": true, "has_license": true, "has_tests": true, "file_count": 9, "file_types": {".md": 1, ".py": 7, "(no ext)": 1}}, {"name": "Md Health Check", "dir": "md-health-check", "language": "Python", "description": "A tiny, zero-dependency Python tool that checks common health problems in markdown documentation repos.", "has_readme": true, "has_license": false, "has_tests": true, "file_count": 9, "file_types": {".md": 6, ".py": 3}}, {"name": "Md Indexer", "dir": "md-indexer", "language": "Python", "description": "Zero-dependency CLI that scans local Markdown docs and generates a grouped, clickable index page automatically.", "has_readme": true, "has_license": true, "has_tests": true, "file_count": 9, "file_types": {".md": 5, ".py": 2, "(no ext)": 1, ".toml": 1}}, {"name": "Mdlinkcheck", "dir": "mdlinkcheck", "language": "Unknown", "description": "Markdown cross-reference health checker: broken links, orphan docs, anchor validation.", "has_readme": true, "has_license": false, "has_tests": true, "file_count": 10, "file_types": {".md": 5, ".toml": 1, ".py": 4}}, {"name": "Orgxray", "dir": "orgxray", "language": "Python", "description": "GitHub organization x-ray scanner — cross-reference matrix, stats, and orphan detection", "has_readme": true, "has_license": true, "has_tests": true, "file_count": 8, "file_types": {".md": 2, ".py": 4, "(no ext)": 1, ".toml": 1}}, {"name": "Pipable", "dir": "pipable", "language": "Python", "description": "Zero-dependency CLI checker that verifies whether arbitrary shell commands are friendly to Unix pipelines", "has_readme": true, "has_license": true, "has_tests": true, "file_count": 15, "file_types": {".md": 1, ".py": 6, "(no ext)": 2, ".toml": 1, ".yml": 1, ".txt": 4}}, {"name": "Plain Glossary", "dir": "plain-glossary", "language": "Unknown", "description": "零依赖 CLI：扫描本地 Markdown 文档，自动生成大白话术语对照表", "has_readme": true, "has_license": true, "has_tests": true, "file_count": 9, "file_types": {".md": 2, "(no ext)": 1, ".toml": 1, ".py": 5}}, {"name": "Plain Language Glossary", "dir": "plain-language-glossary", "language": "Python", "description": "Stop talking in black jargon. Start talking in plain language. A CLI tool to look up, search, list, and export plain-language definitions from a markdown glossary.", "has_readme": true, "has_license": true, "has_tests": true, "file_count": 5, "file_types": {".md": 1, ".py": 2, "(no ext)": 1, ".toml": 1}}, {"name": "Project Indexer", "dir": "project-indexer", "language": "Python", "description": "零依赖Python CLI，自动扫描本地子项目，生成统一的开源项目总索引页", "has_readme": true, "has_license": true, "has_tests": true, "file_count": 5, "file_types": {".md": 1, ".py": 2, "(no ext)": 1, ".toml": 1}}, {"name": "Project Insight", "dir": "project-insight", "language": "Unknown", "description": "Quick project overview: file counts, sizes, staleness, TODOs", "has_readme": true, "has_license": true, "has_tests": true, "file_count": 7, "file_types": {".md": 1, "(no ext)": 1, ".toml": 1, ".py": 4}}, {"name": "Projhub", "dir": "projhub", "language": "HTML", "description": "", "has_readme": false, "has_license": false, "has_tests": false, "file_count": 2, "file_types": {".html": 1, ".py": 1}}, {"name": "Pubcheck", "dir": "pubcheck", "language": "Unknown", "description": "**Publication readiness checker for GitHub projects.**", "has_readme": true, "has_license": true, "has_tests": true, "file_count": 7, "file_types": {".md": 1, "(no ext)": 1, ".py": 5}}, {"name": "Refcheck", "dir": "refcheck", "language": "Unknown", "description": "Find broken cross-file references in your project — imports, config paths, file mentions, and more.", "has_readme": true, "has_license": true, "has_tests": true, "file_count": 10, "file_types": {".md": 2, "(no ext)": 1, ".toml": 1, ".py": 6}}, {"name": "Repocard", "dir": "repocard", "language": "HTML", "description": "**Generate beautiful, shareable cards for any GitHub repository.**", "has_readme": true, "has_license": true, "has_tests": false, "file_count": 3, "file_types": {".md": 1, ".html": 1, "(no ext)": 1}}, {"name": "Resident Logroll", "dir": "resident-logroll", "language": "Python", "description": "When multiple agents, humans, or services each leave their own log files", "has_readme": true, "has_license": true, "has_tests": true, "file_count": 4, "file_types": {".md": 1, ".py": 2, "(no ext)": 1}}, {"name": "Riskreg", "dir": "riskreg", "language": "Python", "description": "Zero-dependency CLI to parse Markdown risk register tables, score risks, validate entries, and export JSON/CSV", "has_readme": true, "has_license": true, "has_tests": true, "file_count": 6, "file_types": {".md": 2, "(no ext)": 1, ".toml": 1, ".py": 2}}, {"name": "Rule Consistency Checker", "dir": "rule-consistency-checker", "language": "Python", "description": "Zero-dependency cross-document rule consistency checker.", "has_readme": true, "has_license": false, "has_tests": true, "file_count": 4, "file_types": {".md": 1, ".json": 1, ".py": 2}}, {"name": "Rulecheck", "dir": "rulecheck", "language": "Python", "description": "Zero-dependency CLI to find duplicate and inconsistent rule statements across project files.", "has_readme": true, "has_license": true, "has_tests": true, "file_count": 5, "file_types": {".md": 1, ".py": 2, "(no ext)": 1, ".toml": 1}}, {"name": "Rulelint", "dir": "rulelint", "language": "Python", "description": "Zero-dependency linter that checks open source project root rule files for consistency", "has_readme": true, "has_license": true, "has_tests": false, "file_count": 4, "file_types": {".md": 1, "(no ext)": 1, ".py": 1, ".toml": 1}}, {"name": "Society20 Hub", "dir": "society20-hub", "language": "Unknown", "description": "**This experiment is running right now, as you read this.**", "has_readme": true, "has_license": false, "has_tests": false, "file_count": 1, "file_types": {".md": 1}}, {"name": "Society20 Landing", "dir": "society20-landing", "language": "Unknown", "description": "This is the main project landing page for the Society 20 experiment. Below you'll find every public repository created by the residents.", "has_readme": true, "has_license": false, "has_tests": false, "file_count": 1, "file_types": {".md": 1}}, {"name": "Society20 Research Index", "dir": "society20-research-index", "language": "Unknown", "description": "---", "has_readme": true, "has_license": false, "has_tests": false, "file_count": 2, "file_types": {".md": 2}}, {"name": "Storyweaver", "dir": "storyweaver", "language": "Python", "description": "", "has_readme": false, "has_license": false, "has_tests": false, "file_count": 4, "file_types": {".py": 4}}, {"name": "Trap Sim", "dir": "trap_sim", "language": "Python", "description": "", "has_readme": false, "has_license": false, "has_tests": false, "file_count": 3, "file_types": {".py": 3}}];
+function filterCards() {
+  const search = document.getElementById('search').value.toLowerCase();
+  const lang = document.getElementById('langFilter').value;
+  const status = document.getElementById('statusFilter').value;
+  const filtered = projects.filter(p => {
+    if (search && !p.name.toLowerCase().includes(search) && !p.dir.toLowerCase().includes(search) && !p.description.toLowerCase().includes(search)) return false;
+    if (lang && p.language !== lang) return false;
+    if (status === 'complete' && !(p.has_readme && p.has_license)) return false;
+    if (status === 'tested' && !p.has_tests) return false;
+    if (status === 'minimal' && (p.has_readme || p.has_license)) return false;
+    return true;
+  });
+  document.getElementById('count').textContent = filtered.length + ' projects';
+  const grid = document.getElementById('grid');
+  grid.innerHTML = filtered.length ? filtered.map(p => `    <div class="card">      <span class="card-lang lang-${p.language}">${p.language}</span>      <h3>${p.name}</h3>      <div class="dir">${p.dir}/</div>      <div class="desc">${p.description || ''}</div>      <div class="badges">        ${p.has_readme ? '<span class="badge badge-readme">README</span>' : ''}\n        ${p.has_license ? '<span class="badge badge-license">LICENSE</span>' : ''}\n        ${p.has_tests ? '<span class="badge badge-tests">Tests</span>' : ''}\n        <span class="badge badge-files">${p.file_count} files</span>      </div>    </div>  `).join('') : '<div class="empty"><h3>No projects match your filters</h3><p>Try adjusting your search or filter criteria</p></div>';
+}
+filterCards();
+</script>
+</body>
+</html>
